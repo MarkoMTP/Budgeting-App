@@ -1,7 +1,7 @@
 import z from "zod";
 
 export type NewUser = {
-  fullName: string;
+  name: string;
   email: string;
   passwordHash: string;
 };
@@ -9,7 +9,10 @@ export type NewUser = {
 export const RegisterUserSchema = z.object({
   name: z.string(),
   email: z.email(),
-  password: z.string(),
+  password: z
+    .string()
+    .min(8)
+    .regex(/\d/, "Password must contain at least one number"),
 });
 
 export type RegisterNewUser = z.infer<typeof RegisterUserSchema>;

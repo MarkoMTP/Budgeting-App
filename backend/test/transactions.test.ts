@@ -21,7 +21,17 @@ describe("Transactions crud function tests", () => {
 
     expect(res.status).toBe(200);
 
-    expect(res.text).toBe("Successfully created a transaction");
+    expect(res.body).toEqual({
+      id: expect.any(String),
+      name: "Cigaretes",
+      amount: 1000,
+      date: expect.any(String),
+      type: "EXPENSE",
+      userId: "1Category",
+      categoryId: "lifestyle",
+      createdAt: expect.any(String),
+      updatedAt: expect.any(String),
+    });
   });
 
   it("Fails if name is missing", async () => {
@@ -32,7 +42,9 @@ describe("Transactions crud function tests", () => {
       .send({ amount: 10, categoryId: "lifestyle" });
 
     expect(res.status).toBe(400);
-    expect(res.text).toBe("Failed to create transaction, name missing");
+    expect(res.text).toBe(
+      `{"error":[{"expected":"string","code":"invalid_type","path":["name"],"message":"Invalid input: expected string, received undefined"}]}`,
+    );
   });
 
   it("Fails if amount is missing", async () => {
@@ -43,7 +55,9 @@ describe("Transactions crud function tests", () => {
       .send({ name: "Cigaretes", categoryId: "lifestyle" });
 
     expect(res.status).toBe(400);
-    expect(res.text).toBe("Failed to create transaction, amount missing");
+    expect(res.text).toBe(
+      `{"error":[{"expected":"number","code":"invalid_type","path":["amount"],"message":"Invalid input: expected number, received undefined"}]}`,
+    );
   });
 
   it("Fails if categoryId is missing", async () => {
@@ -54,7 +68,9 @@ describe("Transactions crud function tests", () => {
       .send({ name: "Cigaretes", amount: 10 });
 
     expect(res.status).toBe(400);
-    expect(res.text).toBe("Failed to create transaction, categoryId missing");
+    expect(res.text).toBe(
+      `{"error":[{"expected":"string","code":"invalid_type","path":["categoryId"],"message":"Invalid input: expected string, received undefined"}]}`,
+    );
   });
   it("Fails if category does not exist", async () => {
     const res = await request(app)
@@ -107,7 +123,7 @@ describe("Transactions crud function tests", () => {
       .get("/transactions/nonexistent-id")
       .set("Authorization", `Bearer ${testToken}`);
 
-    expect(res.status).toBe(400);
+    expect(res.status).toBe(404);
     expect(res.text).toBe("Transaction does not exist");
   });
 
@@ -142,7 +158,7 @@ describe("Transactions crud function tests", () => {
     expect(res.text).toBe("Successfully deleted transaction");
   });
 
-  it.only("Fails to delete a non-existent transaction", async () => {
+  it("Fails to delete a non-existent transaction", async () => {
     const res = await request(app)
       .delete("/transactions/non-existent")
       .set("Authorization", `Bearer ${testToken}`);

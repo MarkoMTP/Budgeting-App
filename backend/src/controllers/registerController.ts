@@ -24,7 +24,7 @@ export async function registerController(
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const newUser: NewUser = {
-      fullName: name,
+      name: name,
       email: email,
       passwordHash: hashedPassword,
     };

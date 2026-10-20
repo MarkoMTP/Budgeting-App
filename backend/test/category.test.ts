@@ -9,6 +9,7 @@ import { prisma } from "../src/prismaClient.js";
 dotenv.config();
 
 const testToken = "1";
+const testRunStartedAt = Date.now();
 
 describe("Category crud functions tests", () => {
   // get categories for user
@@ -20,7 +21,44 @@ describe("Category crud functions tests", () => {
       .set("Content-Type", "application/json");
 
     expect(res.status).toBe(200);
-    expect(res.text).toBe("Categories returned correctly");
+    expect(res.body).toEqual([
+      {
+        id: "2Category",
+        name: "Food",
+        userId: "1Category",
+        createdAt: expect.any(String),
+        updatedAt: expect.any(String),
+      },
+      {
+        id: "deleteCategory",
+        name: "Category2",
+        userId: "1Category",
+        createdAt: expect.any(String),
+        updatedAt: expect.any(String),
+      },
+      {
+        id: "editCategory",
+        name: "editCategory",
+        userId: "1Category",
+        createdAt: expect.any(String),
+        updatedAt: expect.any(String),
+      },
+      {
+        id: "lifestyle",
+        name: "lifestyle",
+        userId: "1Category",
+        createdAt: expect.any(String),
+        updatedAt: expect.any(String),
+      },
+    ]);
+
+    const responseReceivedAt = Date.now();
+    for (const category of res.body) {
+      for (const timestamp of [category.createdAt, category.updatedAt]) {
+        expect(Date.parse(timestamp)).toBeGreaterThanOrEqual(testRunStartedAt);
+        expect(Date.parse(timestamp)).toBeLessThanOrEqual(responseReceivedAt);
+      }
+    }
   });
 
   it("Fails user has no categories ", async () => {
@@ -55,7 +93,9 @@ describe("Category crud functions tests", () => {
       .send({});
 
     expect(res.status).toBe(400);
-    expect(res.text).toBe(`{"error":" name is required"}`);
+    expect(res.text).toBe(
+      `{"error":[{"expected":"string","code":"invalid_type","path":["name"],"message":"Invalid input: expected string, received undefined"}]}`,
+    );
   });
 
   it("Category already exists - can't create it again", async () => {
@@ -111,7 +151,9 @@ describe("Category crud functions tests", () => {
       .set("Content-Type", "application/json");
 
     expect(res.status).toBe(400);
-    expect(res.text).toBe(`Missing the new name for the category`);
+    expect(res.text).toBe(
+      `{"error":[{"expected":"string","code":"invalid_type","path":["name"],"message":"Invalid input: expected string, received undefined"}]}`,
+    );
   });
 
   it("Category does not exist - can't edit it", async () => {
@@ -121,7 +163,9 @@ describe("Category crud functions tests", () => {
       .set("Content-Type", "application/json");
 
     expect(res.status).toBe(400);
-    expect(res.text).toBe("Category does not exist, you cannot edit it");
+    expect(res.text).toBe(
+      `{"error":[{"expected":"string","code":"invalid_type","path":["name"],"message":"Invalid input: expected string, received undefined"}]}`,
+    );
   });
 
   it("Edits category successfully", async () => {

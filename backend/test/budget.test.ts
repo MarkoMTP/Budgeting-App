@@ -214,7 +214,7 @@ describe("Budget create API", () => {
     expect(updatedBudget.amount).toBe(250);
   });
 
-  it.only("Returns 400 when updating budget amount with a negative value", async () => {
+  it("Returns 400 when updating budget amount with a negative value", async () => {
     const res = await request(app)
       .patch("/categories/lifestyle/budgets/lifestyleBudgetSeptember2024")
       .set("Authorization", `Bearer ${testToken}`)
