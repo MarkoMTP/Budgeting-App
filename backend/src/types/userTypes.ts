@@ -7,11 +7,11 @@ export type NewUser = {
 };
 
 export const RegisterUserSchema = z.object({
-  name: z.string(),
-  email: z.email(),
+  name: z.string().min(1, "Name is required"),
+  email: z.email("Please enter a valid email address"),
   password: z
     .string()
-    .min(8)
+    .min(8, "Password must be at least 8 characters long")
     .regex(/\d/, "Password must contain at least one number"),
 });
 
