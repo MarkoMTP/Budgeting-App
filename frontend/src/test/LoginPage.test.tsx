@@ -83,7 +83,10 @@ describe("Login page test", () => {
 
   it("External error while login", async () => {
     const user = userEvent.setup();
-    vi.mocked(login).mockRejectedValue(new Error("Invalid credentials"));
+    vi.mocked(login).mockRejectedValue({
+      isAxiosError: true,
+      message: "Network Error",
+    });
     render(
       <MemoryRouter initialEntries={["/login"]}>
         <Routes>
