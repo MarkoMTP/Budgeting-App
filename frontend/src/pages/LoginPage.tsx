@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import { login } from "../services/authService";
 import axios from "axios";
 
@@ -29,6 +29,7 @@ function LoginPage() {
 
   return (
     <>
+      <h1>LoginPage</h1>
       <div className="min-h-screen min-w-screen flex items-center justify-center bg-blue-100">
         <form
           action=""
