@@ -23,7 +23,7 @@ export async function loginController(
 
     const token = await signToken(user.id);
 
-    return res.status(200).send("User logged in successfully");
+    return res.status(200).send(token);
   } catch (err: unknown) {
     if (err instanceof z.ZodError) {
       return res.status(400).json({
